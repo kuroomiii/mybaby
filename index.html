@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Valentine for Baby?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      max-width: 400px;
+      position: relative;
+      animation: floatCard 3s ease-in-out infinite alternate;
+      z-index: 10;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-15px); }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      text-shadow: 1px 1px 2px #fff;
+    }
+
+    .bubble {
+      display: inline-block;
+      background: rgba(255,255,255,0.95);
+      padding: 12px 20px;
+      border-radius: 20px;
+      margin: 10px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      font-size: 18px;
+      color: #555;
+      max-width: 90%;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+
+    .bubble.show {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      box-shadow: 0 0 8px rgba(255,77,109,0.6);
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+    }
+
+    img {
+      width: 150px;
+      margin: 15px 0;
+      transition: all 0.5s ease;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      color: #ff4d6d;
+      animation: float 4s infinite ease-in;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Hey Baby ❤️</h1>
+  <div id="questionBubble" class="bubble">Will you be my Valentine? 💌</div>
+  <img id="cat" src="https://i.imgur.com/WxQn8Uq.jpeg" alt="cat meme">
+  <br>
+  <button id="yes" onclick="sayYes()">Yes 💖</button>
+  <button id="no" onclick="moveNo()">No 🙃</button>
+</div>
+
+<script>
+const questions = [
+  "Will you be my Valentine? 💌",
+  "Are you sure? 🥺",
+  "Pretty please? 😭",
+  "I promise you'll make me happy! 💖",
+  "You can’t resist me forever 😏",
+  "Come on, Baby, say yes! 🐱",
+  "Don't make the cat sad 😿",
+  "You really want me to cry? 😢",
+  "Last chance! 🫣",
+  "Okay fine, disappearing now… 😈"
+];
+
+let questionIndex = 0;
+let yesSize = 16;
+let noClicks = 0;
+
+// Pop-up bubble function
+function updateQuestion(text) {
+  const bubble = document.getElementById("questionBubble");
+  bubble.classList.remove("show");
+  setTimeout(() => {
+    bubble.innerText = text;
+    bubble.classList.add("show");
+  }, 100);
+}
+
+function sayYes() {
+  const card = document.getElementById("card");
+  card.innerHTML = `
+    <h1>YAY!! 💕</h1>
+    <p>You just made me the happiest person 😭💖<br><br>Happy Valentine’s Day, Baby!</p>
+  `;
+  for (let i = 0; i < 30; i++) createHeart();
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  noClicks++;
+
+  // Move No button randomly (slippery ghost)
+  const moveAmount = Math.min(90, 20 + noClicks * 8);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * moveAmount + "%";
+  noBtn.style.top = Math.random() * moveAmount + "%";
+
+  // Make Yes button grow faster
+  const yesBtn = document.getElementById("yes");
+  yesSize += 8 + noClicks;
+  yesBtn.style.fontSize = yesSize + "px";
+
+  // Change question with pop-up effect
+  questionIndex++;
+  if(questionIndex >= questions.length) questionIndex = questions.length - 1;
+  updateQuestion(questions[questionIndex]);
+
+  // Cat meme sad temporarily
+  const cat = document.getElementById("cat");
+  cat.src = "https://i.imgur.com/yoPjU2q.jpeg"; // sad cat
+  setTimeout(() => { cat.src = "https://i.imgur.com/WxQn8Uq.jpeg"; }, 2000);
+
+  // Disappear No button after 9th click
+  if(noClicks >= 9) noBtn.style.display = "none";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "0px";
+  heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+
+// Continuous background hearts
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
